@@ -1,71 +1,70 @@
-<?xml version='1.0' encoding='utf-8'?>
-<mxfile host="Electron">
+<mxfile host="drawio-plugin" modified="2026-12-14T16:00:44.733Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36" version="22.1.22" etag="7-V1sfWUCTFzQHc1UeTo" type="embed">
   <diagram id="boardroom" name="Foreseen Consequences — Workflow v2">
-    <mxGraphModel dx="1180" dy="1080" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1180" pageHeight="1080" math="0" shadow="0" adaptiveColors="auto">
+    <mxGraphModel dx="683" dy="470" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1180" pageHeight="1080" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="title" parent="1" style="html=1;whiteSpace=wrap;text;strokeColor=none;fillColor=none;align=left;fontSize=22;fontStyle=1;" value="FORESEEN CONSEQUENCES · Shared-workspace deliberation" vertex="1">
-          <mxGeometry height="32" width="1080" x="50" y="18" as="geometry" />
+        <mxCell id="title" value="FORESEEN CONSEQUENCES · Shared-workspace deliberation" style="html=1;whiteSpace=wrap;text;strokeColor=none;fillColor=none;align=left;fontSize=22;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="50" y="18" width="1080" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="source" parent="1" style="html=1;whiteSpace=wrap;text;strokeColor=none;fillColor=none;align=left;fontSize=13;" value="Functional requirements v2 · 25 numbered requirements · Solid = workflow / state transition; dashed = supporting capability" vertex="1">
-          <mxGeometry height="28" width="1080" x="50" y="55" as="geometry" />
+        <mxCell id="source" value="Functional requirements v2 · 25 numbered requirements · Solid = workflow / state transition; dashed = supporting capability" style="html=1;whiteSpace=wrap;text;strokeColor=none;fillColor=none;align=left;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="50" y="55" width="1080" height="28" as="geometry" />
         </mxCell>
-        <mxCell id="objective" parent="1" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;arcSize=50;fillColor=#E7F6EC;strokeColor=#8BCB9F;" value="&lt;b&gt;1 · Define objective&lt;/b&gt;&lt;br&gt;Rubric or non-rubric objective,&lt;br&gt;context, constraints, outcome [1]" vertex="1">
-          <mxGeometry height="82" width="280" x="50" y="105" as="geometry" />
+        <mxCell id="objective" value="&lt;b&gt;1 · Define objective&lt;/b&gt;&lt;br&gt;Rubric or non-rubric objective,&lt;br&gt;context, constraints, outcome [1]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;arcSize=50;fillColor=#E7F6EC;strokeColor=#8BCB9F;" parent="1" vertex="1">
+          <mxGeometry x="50" y="105" width="280" height="82" as="geometry" />
         </mxCell>
-        <mxCell id="board" parent="1" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;" value="&lt;b&gt;2 · Assemble board&lt;/b&gt;&lt;br&gt;Predefined or dynamic individual agents;&lt;br&gt;distinct instructions, expertise, tools&lt;br&gt;[2,20–22]" vertex="1">
-          <mxGeometry height="82" width="280" x="450" y="105" as="geometry" />
+        <mxCell id="board" value="&lt;b&gt;2 · Assemble board&lt;/b&gt;&lt;br&gt;Predefined or dynamic individual agents;&lt;br&gt;distinct instructions, expertise, tools [2,20–21]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;" parent="1" vertex="1">
+          <mxGeometry x="450" y="105" width="280" height="82" as="geometry" />
         </mxCell>
-        <mxCell id="independent" parent="1" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;" value="&lt;b&gt;3 · Independent assessment&lt;/b&gt;&lt;br&gt;Parallel initial judgments;&lt;br&gt;no peer influence [4,8]" vertex="1">
-          <mxGeometry height="82" width="280" x="850" y="105" as="geometry" />
+        <mxCell id="independent" value="&lt;b&gt;3 · Independent assessment&lt;/b&gt;&lt;br&gt;Parallel initial judgments;&lt;br&gt;no peer influence [4,8]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;" parent="1" vertex="1">
+          <mxGeometry x="850" y="105" width="280" height="82" as="geometry" />
         </mxCell>
-        <mxCell id="review" parent="1" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;" value="&lt;b&gt;4 · Expert deliberation&lt;/b&gt;&lt;br&gt;Parallel edits and other proposals;&lt;br&gt;inline comments, objections,&lt;br&gt;optional discussion forums&lt;br&gt;[3,5–8,11–14,18,20,22]" vertex="1">
-          <mxGeometry height="130" width="280" x="50" y="280" as="geometry" />
+        <mxCell id="review" value="&lt;b&gt;4 · Expert deliberation&lt;/b&gt;&lt;br&gt;Parallel edits and other proposals;&lt;br&gt;inline comments, objections,&lt;br&gt;optional discussion forums [5–8]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;" parent="1" vertex="1">
+          <mxGeometry x="50" y="280" width="280" height="130" as="geometry" />
         </mxCell>
-        <mxCell id="draft" parent="1" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#EDE9FE;strokeColor=#8B5CF6;strokeWidth=2;" value="&lt;b&gt;SHARED WORKSPACE&lt;/b&gt;&lt;br&gt;Authoritative artifacts, code, data, decisions&lt;br&gt;Proposals, discussions, evidence&lt;br&gt;Evaluations and decision history&lt;br&gt;Versioned state; document optional [3,18]" vertex="1">
-          <mxGeometry height="180" width="280" x="450" y="255" as="geometry" />
+        <mxCell id="draft" value="&lt;b&gt;SHARED WORKSPACE&lt;/b&gt;&lt;br&gt;Authoritative artifacts, code, data, decisions&lt;br&gt;Proposals, discussions, evidence&lt;br&gt;Evaluations and decision history&lt;br&gt;Versioned state; document optional [3,18]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#EDE9FE;strokeColor=#8B5CF6;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="450" y="255" width="280" height="180" as="geometry" />
         </mxCell>
-        <mxCell id="tools" parent="1" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#F2F4F7;strokeColor=#B8C0CC;" value="&lt;b&gt;Specialized capabilities&lt;/b&gt;&lt;br&gt;Evidence and research [7,22]&lt;br&gt;Rubric discovery / RRD [11–12]&lt;br&gt;Criterion optimization [13]&lt;br&gt;Adversarial testing [14]&lt;br&gt;Objective-dependent tools [20]" vertex="1">
-          <mxGeometry height="180" width="280" x="850" y="255" as="geometry" />
+        <mxCell id="tools" value="&lt;b&gt;Specialized capabilities&lt;/b&gt;&lt;br&gt;Evidence and research [7,22]&lt;br&gt;Rubric discovery / RRD [11–12]&lt;br&gt;Criterion optimization [13]&lt;br&gt;Adversarial testing [14]&lt;br&gt;Objective-dependent tools [20]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#F2F4F7;strokeColor=#B8C0CC;" parent="1" vertex="1">
+          <mxGeometry x="850" y="255" width="280" height="180" as="geometry" />
         </mxCell>
-        <mxCell id="resolve" parent="1" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;" value="&lt;b&gt;5 · Evaluate proposals&lt;/b&gt;&lt;br&gt;Assess alternatives against objectives,&lt;br&gt;criteria and evidence [23]" vertex="1">
-          <mxGeometry height="90" width="280" x="50" y="505" as="geometry" />
+        <mxCell id="resolve" value="&lt;b&gt;5 · Evaluate proposals&lt;/b&gt;&lt;br&gt;Assess alternatives against objectives,&lt;br&gt;criteria and evidence [23]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;" parent="1" vertex="1">
+          <mxGeometry x="50" y="505" width="280" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="meta" parent="1" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;" value="&lt;b&gt;8 · Independent evaluation&lt;/b&gt;&lt;br&gt;Evaluate the overall outcome;&lt;br&gt;meta-evaluation for rubrics [15]" vertex="1">
-          <mxGeometry height="100" width="280" x="850" y="680" as="geometry" />
+        <mxCell id="meta" value="&lt;b&gt;8 · Independent evaluation&lt;/b&gt;&lt;br&gt;Evaluate the overall outcome;&lt;br&gt;meta-evaluation for rubrics [15]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;" parent="1" vertex="1">
+          <mxGeometry x="850" y="680" width="280" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="decision" parent="1" style="html=1;whiteSpace=wrap;fontSize=14;rhombus;fillColor=#FFF6E0;strokeColor=#E8C36A;" value="&lt;b&gt;9 · Converged&lt;br&gt;&amp;amp; valid?&lt;/b&gt;&lt;br&gt;[16,17]" vertex="1">
-          <mxGeometry height="130" width="280" x="450" y="665" as="geometry" />
+        <mxCell id="decision" value="&lt;b&gt;Converged&lt;br&gt;&amp;amp; valid?&lt;/b&gt;&lt;br&gt;[16,17]" style="html=1;whiteSpace=wrap;fontSize=14;rhombus;fillColor=#FFF6E0;strokeColor=#E8C36A;" parent="1" vertex="1">
+          <mxGeometry x="450" y="665" width="280" height="130" as="geometry" />
         </mxCell>
-        <mxCell id="budget" parent="1" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#F2F4F7;strokeColor=#B8C0CC;" value="&lt;b&gt;Session controls&lt;/b&gt;&lt;br&gt;Inference, iteration, time and cost [17]&lt;br&gt;Configurable methods and strategies [20]" vertex="1">
-          <mxGeometry height="100" width="280" x="50" y="680" as="geometry" />
+        <mxCell id="budget" value="&lt;b&gt;Session controls&lt;/b&gt;&lt;br&gt;Inference, iteration, time and cost [17]&lt;br&gt;Configurable methods and strategies [20]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#F2F4F7;strokeColor=#B8C0CC;" parent="1" vertex="1">
+          <mxGeometry x="50" y="680" width="280" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="incomplete" parent="1" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#FDECEC;strokeColor=#EBA3A3;" value="&lt;b&gt;10 · Stop with unresolved issues&lt;/b&gt;&lt;br&gt;Limit reached or impasse; retain state,&lt;br&gt;outstanding issues, and reason [16–19]" vertex="1">
-          <mxGeometry height="90" width="280" x="450" y="865" as="geometry" />
+        <mxCell id="incomplete" value="&lt;b&gt;Stop with unresolved issues&lt;/b&gt;&lt;br&gt;Retain state, outstanding issues,&lt;br&gt;and reason for stopping [16–19]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#FDECEC;strokeColor=#EBA3A3;" parent="1" vertex="1">
+          <mxGeometry x="450" y="865" width="280" height="76" as="geometry" />
         </mxCell>
-        <mxCell id="publish" parent="1" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;arcSize=50;fillColor=#E7F6EC;strokeColor=#8BCB9F;" value="&lt;b&gt;10 · Freeze &amp;amp; publish&lt;/b&gt;&lt;br&gt;Validated, versioned human- and/or&lt;br&gt;machine-readable outcome [16,18,19]" vertex="1">
-          <mxGeometry height="90" width="280" x="850" y="865" as="geometry" />
+        <mxCell id="publish" value="&lt;b&gt;9 · Freeze &amp;amp; publish&lt;/b&gt;&lt;br&gt;Validated, versioned human- and/or&lt;br&gt;machine-readable outcome [19]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;arcSize=50;fillColor=#E7F6EC;strokeColor=#8BCB9F;" parent="1" vertex="1">
+          <mxGeometry x="850" y="865" width="280" height="76" as="geometry" />
         </mxCell>
-        <mxCell id="footer" parent="1" style="html=1;whiteSpace=wrap;text;strokeColor=none;fillColor=none;align=left;fontSize=13;" value="&lt;b&gt;Principle:&lt;/b&gt; The shared workspace is the primary state of deliberation. Rubric-specific tools and direct discussions are optional. Bracketed numbers reference the requirements Page." vertex="1">
-          <mxGeometry height="36" width="1080" x="50" y="985" as="geometry" />
+        <mxCell id="footer" value="&lt;b&gt;Principle:&lt;/b&gt; The shared workspace is the primary state of deliberation. Rubric-specific tools and direct discussions are optional. Bracketed numbers reference the requirements Page." style="html=1;whiteSpace=wrap;text;strokeColor=none;fillColor=none;align=left;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="50" y="985" width="1080" height="36" as="geometry" />
         </mxCell>
-        <mxCell id="link" parent="1" style="html=1;whiteSpace=wrap;text;strokeColor=none;fillColor=none;align=left;fontSize=13;" value="&lt;a href=&quot;https://chatgpt.com/space/page_2ead86d19edc8191809d41778fe01df3&quot;&gt;Open Foreseen Consequences — Functional Requirements (source of truth)&lt;/a&gt;" vertex="1">
-          <mxGeometry height="30" width="1080" x="50" y="1020" as="geometry" />
+        <mxCell id="link" value="FUNCTIONAL_REQUIREMENTS.md - Source of Truth" style="html=1;whiteSpace=wrap;text;strokeColor=none;fillColor=none;align=left;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1020" width="1080" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="governance" parent="1" vertex="1" value="&lt;b&gt;6 · Govern &amp;amp; reconcile&lt;/b&gt;&lt;br&gt;Chair, vote, consensus, evaluation or Pareto;&lt;br&gt;accept, reject, defer, retain dissent [9,24]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;">
-          <mxGeometry as="geometry" x="450" y="505" width="280" height="90" />
+        <mxCell id="governance" value="&lt;b&gt;6 · Govern &amp;amp; reconcile&lt;/b&gt;&lt;br&gt;Chair, vote, consensus, evaluation or Pareto;&lt;br&gt;accept, reject, defer, retain dissent [9,24]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;" parent="1" vertex="1">
+          <mxGeometry x="450" y="505" width="280" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="commit" parent="1" vertex="1" value="&lt;b&gt;7 · Commit authorized changes&lt;/b&gt;&lt;br&gt;Update authoritative state; preserve&lt;br&gt;alternatives and rationale [10,18,25]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;">
-          <mxGeometry as="geometry" x="850" y="505" width="280" height="90" />
+        <mxCell id="commit" value="&lt;b&gt;7 · Commit authorized changes&lt;/b&gt;&lt;br&gt;Update authoritative state; preserve&lt;br&gt;alternatives and rationale [10,18,25]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;" parent="1" vertex="1">
+          <mxGeometry x="850" y="505" width="280" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="e0" edge="1" parent="1" source="objective" target="board" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;">
+        <mxCell id="e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;" parent="1" source="objective" target="board" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e1" edge="1" parent="1" source="board" target="independent" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;">
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;" parent="1" source="board" target="independent" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e2" edge="1" parent="1" source="independent" target="draft" value="initial proposals" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+        <mxCell id="e2" value="initial proposals" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="1" source="independent" target="draft" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="990" y="218" />
@@ -73,19 +72,19 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e3" edge="1" parent="1" source="draft" target="review" value="read state" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;exitX=0;exitY=0.4;entryX=1;entryY=0.4;">
+        <mxCell id="e3" value="read state" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;exitX=0;exitY=0.4;entryX=1;entryY=0.4;" parent="1" source="draft" target="review" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e4" edge="1" parent="1" source="review" target="resolve" value="proposals" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+        <mxCell id="e4" value="proposals" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="1" source="review" target="resolve" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e5" edge="1" parent="1" source="resolve" target="governance" value="assessments" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;">
+        <mxCell id="e5" value="assessments" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;" parent="1" source="resolve" target="governance" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e6" edge="1" parent="1" source="governance" target="commit" value="decisions" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;">
+        <mxCell id="e6" value="decisions" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;" parent="1" source="governance" target="commit" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e7" edge="1" parent="1" source="commit" target="draft" value="commit revision" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;exitX=0.5;exitY=0;entryX=1;entryY=0.85;">
+        <mxCell id="e7" value="commit revision" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;exitX=0.5;exitY=0;entryX=1;entryY=0.85;" parent="1" source="commit" target="draft" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="990" y="466" />
@@ -94,13 +93,13 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e8" edge="1" parent="1" source="commit" target="meta" value="committed version" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+        <mxCell id="e8" value="committed version" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="1" source="commit" target="meta" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e9" edge="1" parent="1" source="meta" target="decision" value="validation" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;exitX=0;exitY=0.5;entryX=1;entryY=0.5;">
+        <mxCell id="e9" value="validation" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" parent="1" source="meta" target="decision" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e10" edge="1" parent="1" source="decision" target="review" value="No · improving, budget remains" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;fontColor=#C9302C;exitX=0;exitY=0.3;entryX=0;entryY=0.5;">
+        <mxCell id="e10" value="No · budget remains" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;fontColor=#C9302C;exitX=0;exitY=0.3;entryX=0;entryY=0.5;" parent="1" source="decision" target="review" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="390" y="704" />
@@ -110,7 +109,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e11" edge="1" parent="1" source="decision" target="publish" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;fontColor=#1E7F3E;exitX=0.75;exitY=0.75;entryX=0.5;entryY=0;">
+        <mxCell id="e11" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;fontColor=#1E7F3E;exitX=0.75;exitY=0.75;entryX=0.5;entryY=0;" parent="1" source="decision" target="publish" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="675" y="826" />
@@ -118,13 +117,13 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e12" edge="1" parent="1" source="decision" target="incomplete" value="No · limit or impasse" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;fontColor=#C9302C;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+        <mxCell id="e12" value="No · limit reached" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;fontColor=#C9302C;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="1" source="decision" target="incomplete" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e13" edge="1" parent="1" source="tools" target="draft" value="findings" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;dashed=1;exitX=0;exitY=0.35;entryX=1;entryY=0.35;">
+        <mxCell id="e13" value="findings" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;dashed=1;exitX=0;exitY=0.35;entryX=1;entryY=0.35;" parent="1" source="tools" target="draft" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e14" edge="1" parent="1" source="review" target="tools" value="invoke as needed" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;dashed=1;exitX=0.5;exitY=0;entryX=0.5;entryY=0;">
+        <mxCell id="e14" value="invoke as needed" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;dashed=1;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" parent="1" source="review" target="tools" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="190" y="238" />
@@ -132,24 +131,8 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e15" edge="1" parent="1" source="budget" target="decision" value="limits" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;dashed=1;exitX=1;exitY=0.65;entryX=0.1;entryY=0.65;">
+        <mxCell id="e15" value="limits" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;dashed=1;exitX=1;exitY=0.65;entryX=0.1;entryY=0.65;" parent="1" source="budget" target="decision" edge="1">
           <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e16" edge="1" parent="1" source="resolve" target="tools" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;dashed=1;exitX=0.9;exitY=0;entryX=0.75;entryY=1;">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="302" y="485" />
-              <mxPoint x="1060" y="485" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="e17" edge="1" parent="1" source="meta" target="tools" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;dashed=1;exitX=1;exitY=0.5;entryX=1;entryY=0.7;">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="1160" y="730" />
-              <mxPoint x="1160" y="381" />
-            </Array>
-          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>
