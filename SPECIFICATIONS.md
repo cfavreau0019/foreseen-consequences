@@ -313,7 +313,7 @@ Relevant measurements depend on the objective and may include downstream judgmen
 
 ## 11. Companion artifacts and terminology
 
-- [Foreseen Consequences — Functional Requirements](https://chatgpt.com/space/page_2ead86d19edc8191809d41778fe01df3): canonical requirements Page, revision 88 at the time of this specification.
+- `FUNCTIONAL_REQUIREMENTS.md`: canonical requirements Page, revision 88 at the time of this specification.
 - `foreseen_consequences_workflow.drawio`: editable functional workflow diagram corresponding to the 25 numbered requirements.
 - `SPECIFICATIONS.md`: this elaboration of the objectives, components, workflow, and functional requirements.
 
