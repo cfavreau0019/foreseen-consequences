@@ -143,7 +143,7 @@ Agents and evaluators may use these capabilities to investigate specific problem
 
 ## 4. Proposed workflow
 
-The functional workflow is represented in `foreseen_consequences_workflow_v2.drawio`. Bracketed references below correspond to the functional requirements in Section 7.
+The functional workflow is represented in `foreseen_consequences_workflow.drawio`. Bracketed references below correspond to the functional requirements in Section 7. Each numbered stage in the diagram carries the same stage number and requirement references as its row in this table; stage 10's two outcome boxes divide that row's requirements between them.
 
 | Stage | Functional behavior | Requirements |
 | --- | --- | --- |
@@ -171,15 +171,17 @@ flowchart TD
     D -.->|As needed| T[Specialized capabilities]
     T -.->|Evidence and findings| W
     D --> E[Evaluate proposals]
+    E -.->|As needed| T
     E --> F[Govern and reconcile]
     F --> G[Commit authorized changes]
     G -->|Update accepted state| W
     G -->|Committed snapshot| H[Independent evaluation]
+    H -.->|As needed| T
     H --> I{Converged and valid?}
     R[Session resource limits] -.-> I
     I -->|Yes| J[Freeze and publish]
-    I -->|No, resources remain| D
-    I -->|No, stopping limit reached| K[Retain incomplete result]
+    I -->|No, still improving and resources remain| D
+    I -->|No, limit reached or impasse| K[Retain incomplete result]
 ```
 
 This is a conceptual control flow, not a requirement for a synchronous or strictly sequential runtime. Parallel work, local discussion, and evidence gathering can occur within a cycle. Governance and validation must nevertheless refer to an identifiable state or proposal version.
@@ -189,6 +191,16 @@ This is a conceptual control flow, not a requirement for a synchronous or strict
 Convergence and validity are distinct. Convergence concerns the likelihood of further meaningful improvement; validity concerns whether the outcome satisfies the relevant standards and constraints.
 
 A session can end with a validated deliverable, or with an explicitly incomplete result when resource limits or an unresolved impasse prevent satisfactory completion. An absence of new proposals, repeated agreement, or budget exhaustion must not by itself be treated as successful validation.
+
+The convergence check therefore has three outcomes:
+
+| Condition | Outcome |
+| --- | --- |
+| Converged and valid | Freeze and publish |
+| Not converged, and resources remain | Continue deliberation |
+| A stopping limit is reached, or the session has converged without a valid outcome (impasse) | Stop and retain an incomplete result |
+
+An impasse can end a session before its resources are exhausted.
 
 The outcome should retain its revision, relevant evaluations, outstanding objections or unresolved issues, and the reason for completion or termination. Specific thresholds and stopping heuristics remain configurable design decisions.
 
@@ -285,7 +297,7 @@ The following questions should be addressed by subsequent architecture proposals
 - **Agent configuration:** Prompt schema, model selection, role selection, dynamic persona recommendation, and expertise acquisition or persistence.
 - **Governance:** Initial supported strategy, voting thresholds, authority and permissions, deadlock handling, conflicts of interest, Pareto selection, and user intervention.
 - **Evaluation:** Selection or generation of criteria, judge independence, calibration, evidence requirements, scoring scales, statistical aggregation, and RRD implementation details.
-- **Convergence and resources:** Improvement thresholds, invalid-result handling, budget enforcement, and stopping rules.
+- **Convergence and resources:** Improvement thresholds, invalid-result handling, budget enforcement, and stopping rules, including whether a valid outcome that has not yet converged may be published when a stopping limit is reached.
 - **User interface:** Whether to provide a live editor, forum, experiment monitoring interface, or an initial command-line/API experience.
 - **Integration:** How to expose evaluators and results to external research harnesses, GEPA, repositories, or other systems.
 
@@ -302,8 +314,8 @@ Relevant measurements depend on the objective and may include downstream judgmen
 ## 11. Companion artifacts and terminology
 
 - [Foreseen Consequences — Functional Requirements](https://chatgpt.com/space/page_2ead86d19edc8191809d41778fe01df3): canonical requirements Page, revision 88 at the time of this specification.
-- `foreseen_consequences_workflow_v2.drawio`: editable functional workflow diagram corresponding to the 25 numbered requirements.
-- `SPECIFICATION.md`: this elaboration of the objectives, components, workflow, and functional requirements.
+- `foreseen_consequences_workflow.drawio`: editable functional workflow diagram corresponding to the 25 numbered requirements.
+- `SPECIFICATIONS.md`: this elaboration of the objectives, components, workflow, and functional requirements.
 
 The project name is **Foreseen Consequences**, with the proposed repository name `foreseen-consequences` and Python package name `foreseen`. The optional industrial research-laboratory aesthetic is a presentation layer: board members may be called research personnel, a workspace a test chamber, and a governance strategy a control protocol. Technical terminology should remain descriptive and unambiguous in the architecture and codebase. No theme is required for system functionality.
 
