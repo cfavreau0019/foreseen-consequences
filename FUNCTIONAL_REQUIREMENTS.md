@@ -56,3 +56,5 @@
 
 25) **Controlled state mutation:** Commit only authorized changes to authoritative shared state; preserve alternatives, dissent, and the decision rationale.
 
+Approved requirements FR26–FR33 and owner decisions OD1–OD7 are in `REQUIREMENTS_ADDENDUM.md`.
+
