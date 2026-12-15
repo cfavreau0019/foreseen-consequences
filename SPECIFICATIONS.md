@@ -174,13 +174,14 @@ flowchart TD
     E -.->|As needed| T
     E --> F[Govern and reconcile]
     F --> G[Commit authorized changes]
+    F -->|No agreement| I
     G -->|Update accepted state| W
     G -->|Committed snapshot| H[Independent evaluation]
     H -.->|As needed| T
     H --> I{Converged and valid?}
     R[Session resource limits] -.-> I
     I -->|Yes| J[Freeze and publish]
-    I -->|No, still improving and resources remain| D
+    I -->|No, not converged and resources remain| D
     I -->|No, limit reached or impasse| K[Retain incomplete result]
 ```
 
@@ -201,6 +202,13 @@ The convergence check therefore has three outcomes:
 | A stopping limit is reached, or the session has converged without a valid outcome (impasse) | Stop and retain an incomplete result |
 
 An impasse can end a session before its resources are exhausted.
+
+A cycle can fail in two distinguishable ways, and each is labeled accordingly:
+
+- **EVALUATION FAILED:** the committed outcome did not pass independent evaluation.
+- **CONVERGENCE FAILED:** governance could not reach a decision under its configured rules. Nothing is committed, and the cycle goes directly from governance to the convergence check.
+
+In both cases, deliberation continues if resources remain; otherwise the session stops with an incomplete result that carries the label. The label names are provisional.
 
 The outcome should retain its revision, relevant evaluations, outstanding objections or unresolved issues, and the reason for completion or termination. Specific thresholds and stopping heuristics remain configurable design decisions.
 
