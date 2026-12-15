@@ -6,15 +6,15 @@ Status: proposed. Each milestone is an independently reviewable change set, not 
 
 1. Owner approves the milestone and any outstanding design decisions. Codex reads AGENTS.md and the referenced contracts, checks current Git state, and records scope/assumptions in PROGRESS.md.
 2. Codex produces a short implementation sketch, writes acceptance tests or fixtures first where practical, implements the smallest sufficient behavior, runs tests and a real demo. Use subagents only for independent, bounded work.
-3. Codex commits on a milestone branch and produces a handoff containing base/head SHAs, requirements, files changed, commands/results, demo output, limitations and open risks. No secrets or generated state in commits.
-4. Claude reviews that exact diff independently against EVALUATION.md, specifications and acceptance tests, executes checks in a separate read-only/review worktree or disposable copy, and records evidence-backed findings. It does not modify the implementation. Owner can request a repair round.
-5. Codex fixes validated findings in follow-up commits, reruns checks; Claude reviews the new SHA. Owner approves merge or explicitly accepts remaining risks. Update PROGRESS.md. No self-approval by implementing agent and no automatic merge.
+3. Codex commits on a milestone branch and, when the owner asks, pushes it and opens a pull request, which triggers an automatic first-pass check. Codex produces a handoff containing base/head SHAs, requirements, files changed, commands/results, demo output, limitations and open risks. No secrets or generated state in commits.
+4. Claude evaluates that exact diff independently, against the shared requirements and the milestone's acceptance criteria, using evaluation methods and tests it develops separately from the implementation. It executes checks in a separate review worktree or disposable copy, may challenge the architecture as well as the code, and returns an evidence-backed findings report. It does not modify the implementation. Owner can request a repair round.
+5. Codex fixes validated findings in follow-up commits, as described in AGENTS.md, and reruns checks; Claude evaluates the new SHA. Owner approves merge or explicitly accepts remaining risks. Update PROGRESS.md. No self-approval by implementing agent and no automatic merge.
 
 ## Milestones
 
 | ID | Goal | Deliverable / observable demo | Review gate |
 |---|---|---|---|
-| M0 | Ratify contracts | Confirm existing repo, Python/tooling, proposed addendum, test commands, MVP boundaries. Resolve any conflicting instructions; write ADR-0001 and initialize PROGRESS.md. | No product code before review of proposed baseline. |
+| M0 | Ratify contracts | Confirm existing repo, Python/tooling, the approved addendum (including owner decisions OD1–OD7 and verifiability requirements), test commands, MVP boundaries. Resolve any conflicting instructions; write ADR-0001 and initialize PROGRESS.md. | No product code before Claude's review and the owner's approval of the proposed baseline. |
 | M1 | Durable room + collaboration | Installable package, SQLite migrations, blob storage, local CLI/application facade. Create room and members, send messages, create two artifacts, propose revision, inspect state/event history after restart. Conversation-only room closes without decision. | Isolation, unauthorized writes, immutability, dedupe, persistence tests. |
 | M2 | Governed decisions | Decisions/proposals/ballots, freeze, chair/majority, receipt, revision apply with expected head, preserve dissent. Demo two open decisions plus ongoing conversation; stale application fails. | Deterministic mechanism tests, scope checks, no quorum/tie, double apply, rollback, exact-revision pinning. |
 | M3 | Agents + concurrent execution | Runtime adapter and fake agents; independent sessions, actions/tasks/runs, bounded async scheduler, sealed assessment batches, resume/retry, budget tracking. Demo concurrent initial contributions and a governed revision while work continues. | Concurrency, private projection, retry/dedupe, cancel, budget and recovery tests. |
@@ -35,7 +35,7 @@ M1–M3 form the reusable collaboration MVP. M4–M5 form the scientific MVP. M6
 
 ## Requirements traceability
 
-Mapping uses original numbers from SPECIFICATION.md and proposed FR26–33 from addendum. A milestone can cover a minimal path without completing all extensions of a requirement. Deferred behavior must be explicit.
+Mapping uses original numbers from FUNCTIONAL_REQUIREMENTS.md and the approved FR26–33 and OD1–OD7 from the addendum. A milestone can cover a minimal path without completing all extensions of a requirement. Deferred behavior must be explicit.
 
 | Requirement(s) | First evidence | Remaining scope |
 |---|---|---|
@@ -50,6 +50,7 @@ Mapping uses original numbers from SPECIFICATION.md and proposed FR26–33 from 
 | FR31 | M4 explicit observations, scoring/Pareto, uncertainty diagnostics | calibrated hierarchical models/decision theory M7 |
 | FR32 | M3 bounded deterministic policy | adaptive/learned policies M7 |
 | FR33 | M1 facade and event journal, M3 runtime adapter, M6 transport | GRP/MCP/A2A adapters M7 if justified |
+| OD1–OD7, verifiability | To be mapped to milestones in M0 (ADR-0001) | — |
 
 ## Subagent strategy
 
@@ -57,4 +58,4 @@ One lead Codex agent owns architecture, merges, contracts and integration tests.
 
 ## Testing strategy and commands
 
-Use `python -m pytest` as baseline after installing the package in a virtual environment; add formatting/lint/type checks only after selecting and documenting tools. All regular CI tests offline and deterministic, temporary storage, fake clock/adapter where needed. Integration demo uses CLI or facade and checks persisted state, not just printed text. Opt-in live model tests separately marked, explicit budget and no provider credentials committed. Record exact command and exit status; never claim unrun tests passed. See EVALUATION.md for gating criteria.
+Use `python -m pytest` as baseline after installing the package in a virtual environment; add formatting/lint/type checks only after selecting and documenting tools. All regular CI tests offline and deterministic, temporary storage, fake clock/adapter where needed. Integration demo uses CLI or facade and checks persisted state, not just printed text. Opt-in live model tests separately marked, explicit budget and no provider credentials committed. Record exact command and exit status; never claim unrun tests passed. Each milestone's gating criteria are its review gate in the table above, plus the owner's decision on Claude's findings.

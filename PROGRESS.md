@@ -25,5 +25,5 @@ Record ADRs under `docs/adr/` (context, decision, alternatives, rationale, conse
 - Acceptance tests and demo evidence:
 - Commands, exit status, failures and unrun checks:
 - Decisions/ADRs, limitations, unresolved risks:
-- Claude review path / verdict / findings:
+- Claude evaluation: reviewed SHA / verdict / finding IDs and their dispositions (fixed, disputed, deferred with owner approval):
 - Owner disposition / next authorized milestone:

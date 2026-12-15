@@ -1,6 +1,6 @@
 # Foreseen Consequences — reference architecture
 
-**Status:** proposed v0.3 design for implementation. Read SPECIFICATION.md and REQUIREMENTS_ADDENDUM.md first. This document defines boundaries, ownership and invariants; DOMAIN_MODEL.md and INTERFACES.md give the corresponding contracts. IMPLEMENTATION_PLAN.md defines the order of work.
+**Status:** proposed v0.3 design for implementation. Read SPECIFICATIONS.md and REQUIREMENTS_ADDENDUM.md first. This document defines boundaries, ownership and invariants; DOMAIN_MODEL.md and INTERFACES.md give the corresponding contracts. IMPLEMENTATION_PLAN.md defines the order of work.
 
 ## 1. System purpose
 

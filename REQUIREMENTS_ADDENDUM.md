@@ -1,8 +1,10 @@
 # Foreseen Consequences — requirements addendum
 
-Status: proposed implementation baseline, subject to owner review. Extends SPECIFICATION.md v0.2 (requirements 1–25, Page revision 88). The original file and workflow drawing are preserved as historical inputs. This addendum takes precedence for the implementation plan only when its proposals are approved; do not silently rewrite the canonical Page.
+Status: **approved by the owner on 2026-12-15.** This covers requirements FR26–FR33 and owner decisions OD1–OD7 below. The addendum extends `SPECIFICATIONS.md` v0.2 and requirements 1–25 in `FUNCTIONAL_REQUIREMENTS.md`, and the repository is the source of truth for all of them. For implementation, this addendum and accepted ADRs take precedence where they conflict with `SPECIFICATIONS.md`. The original requirement numbers remain traceable.
 
 ## Changes in interpretation
+
+These interpretations are the basis for FR26–FR33 and for `ARCHITECTURE.md`.
 
 - A **Room** is the persistent collaboration boundary; an agent **Session** is its private execution context. A room can survive sessions and workflow runs. A board is a team of members in a room, not a separate mandatory runtime.
 - A room may have multiple artifacts, conversations, actions and decisions, with independent lifecycles. Conversation-only and creative rooms need not have a deliverable or formal vote. The original propose/evaluate/decide/commit/validate loop is a *workflow pattern*, not a global phase machine. Independent initial assessments remain available and required by workflows that declare them.
@@ -11,7 +13,7 @@ Status: proposed implementation baseline, subject to owner review. Extends SPECI
 - Candidates are alternatives to the immediate objective; evaluation samples are content that an evaluator judges. For a rubric-building room, candidate rubrics are not the target content dataset. Sample acquisition may need independent generators, retrieval, simulation, actual task execution, or controlled perturbations. A supplied dataset is sufficient for an initial implementation.
 - Agent runtimes and transports are replaceable boundaries. A real agent can be local, SDK-backed, or externally hosted. Use established protocol terminology, not proprietary themed terms, for technical interfaces. GRP-inspired is not a claim of wire compatibility.
 
-## Proposed additional requirements
+## Additional requirements (approved)
 
 | ID | Requirement | Acceptance intent |
 |---|---|---|
@@ -24,7 +26,28 @@ Status: proposed implementation baseline, subject to owner review. Extends SPECI
 | FR32 | Configurable control policy | Select eligible activities subject to state, authority, dependencies and budget. Adaptive learning is an optional research extension, not a first-release obligation. |
 | FR33 | Interoperability boundary | Separate participant messages, internal commands/events and client transport; use replaceable runtime and storage interfaces, and expose authorized room operations programmatically. |
 
-FR26–29 refine earlier conversation proposals; FR30–33 are proposed consolidations of subsequent design discussion, not already approved canonical requirements. See IMPLEMENTATION_PLAN.md for milestone coverage and deferred scope.
+FR26–FR29 refine earlier conversation proposals; FR30–FR33 consolidate subsequent design discussion. See `IMPLEMENTATION_PLAN.md` for milestone coverage and deferred scope.
+
+## Owner decisions (approved)
+
+These decisions were made in design discussion with the owner. They are requirements on the implementation, with the same standing as FR26–FR33.
+
+| ID | Decision |
+|---|---|
+| OD1 | **Independent evaluator identity.** Independent overall evaluation (requirement 15) is performed by an agent separate from every board member, even when it uses the same model. Configuration can assign it a different model, or assign the evaluation to the user. |
+| OD2 | **Independent evaluator input.** The independent evaluator receives the objective and the committed state it is evaluating. It does not receive deliberation history: proposals, discussions, ballots or peer assessments. |
+| OD3 | **Objective amendments.** Governance may add or clarify criteria. Each amendment creates a new objective version linked to the decision that authorized it, and the original objective remains retrievable. A change to a hard constraint takes effect only with the user's approval; until then it stays pending and flagged. |
+| OD4 | **User checkpoints.** The user can intervene at checkpoints that can each be switched on or off, for example board approval, objective amendment, governance deadlock, independent evaluation and publication. At an enabled checkpoint the room waits for the user's response. |
+| OD5 | **Resumption.** A room that stopped without a validated outcome, because of a limit, an impasse or a failure, can be resumed later, for example with a larger budget. It continues from its latest accepted state with its history intact. The room lifecycle must allow this, for example by suspending rather than concluding, or by authorized reopening. |
+| OD6 | **Failure labels.** Failed cycles carry the labels defined in `SPECIFICATIONS.md` §4.1. EVALUATION FAILED means the committed outcome failed independent evaluation. CONVERGENCE FAILED means governance reached no decision, which includes a tie, no quorum or insufficient evidence. |
+| OD7 | **Sample sourcing.** If the samples are candidate solutions to the objective and none were supplied, the independent initial proposals may serve as samples, with provenance pointing to the proposals they came from. If the samples are supplementary material, the user supplies them with the objective, marked as samples. If neither is available, any capability that needs samples reports that it cannot run rather than inventing samples. |
+
+## Verifiability
+
+The independent evaluator verifies the implementation from the outside, so the implementation must support it:
+
+- Every agent or evaluator run records the projection of room state it was given, or a digest plus references sufficient to reconstruct it. This is what makes independence (requirement 4) and evaluator input (OD2) checkable after the fact.
+- The host facade and the CLI are sufficient to drive any supported scenario and to inspect its results, without importing internal modules.
 
 ## Non-goals for the first usable release
 

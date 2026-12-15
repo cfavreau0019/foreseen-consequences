@@ -253,7 +253,7 @@ The following statements clarify how the functional requirements are intended to
 
 ## 7. Functional requirements (canonical numbering)
 
-The following 25 requirements reproduce the current requirements Page, revision 88. The numbering is retained for compatibility with the workflow diagram and subsequent design documents.
+The following 25 requirements reproduce `FUNCTIONAL_REQUIREMENTS.md`. The numbering is retained for compatibility with the workflow diagram and subsequent design documents. Approved requirements FR26–FR33 and owner decisions OD1–OD7 are in `REQUIREMENTS_ADDENDUM.md`.
 
 1. **Objective definition:** Accept rubric or non-rubric objectives, context, constraints, and desired outcomes or deliverables.
 2. **Board composition:** Select predefined agents or dynamically construct a board appropriate to the objective, with distinct expertise, perspectives, and responsibilities.
@@ -321,7 +321,8 @@ Relevant measurements depend on the objective and may include downstream judgmen
 
 ## 11. Companion artifacts and terminology
 
-- `FUNCTIONAL_REQUIREMENTS.md`: canonical requirements Page, revision 88 at the time of this specification.
+- `FUNCTIONAL_REQUIREMENTS.md`: canonical functional requirements 1–25.
+- `REQUIREMENTS_ADDENDUM.md`: approved requirements FR26–FR33, owner decisions OD1–OD7 and verifiability requirements.
 - `foreseen_consequences_workflow.drawio`: editable functional workflow diagram corresponding to the 25 numbered requirements.
 - `SPECIFICATIONS.md`: this elaboration of the objectives, components, workflow, and functional requirements.
 
