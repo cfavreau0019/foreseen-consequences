@@ -13,13 +13,13 @@
         <mxCell id="objective" value="&lt;b&gt;1 · Define objective&lt;/b&gt;&lt;br&gt;Rubric or non-rubric objective,&lt;br&gt;context, constraints, outcome [1]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;arcSize=50;fillColor=#E7F6EC;strokeColor=#8BCB9F;" parent="1" vertex="1">
           <mxGeometry x="50" y="105" width="280" height="82" as="geometry" />
         </mxCell>
-        <mxCell id="board" value="&lt;b&gt;2 · Assemble board&lt;/b&gt;&lt;br&gt;Predefined or dynamic individual agents;&lt;br&gt;distinct instructions, expertise, tools [2,20–21]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;" parent="1" vertex="1">
+        <mxCell id="board" value="&lt;b&gt;2 · Assemble board&lt;/b&gt;&lt;br&gt;Predefined or dynamic individual agents;&lt;br&gt;distinct instructions, expertise, tools&lt;br&gt;[2,20–22]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;" parent="1" vertex="1">
           <mxGeometry x="450" y="105" width="280" height="82" as="geometry" />
         </mxCell>
         <mxCell id="independent" value="&lt;b&gt;3 · Independent assessment&lt;/b&gt;&lt;br&gt;Parallel initial judgments;&lt;br&gt;no peer influence [4,8]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;" parent="1" vertex="1">
           <mxGeometry x="850" y="105" width="280" height="82" as="geometry" />
         </mxCell>
-        <mxCell id="review" value="&lt;b&gt;4 · Expert deliberation&lt;/b&gt;&lt;br&gt;Parallel edits and other proposals;&lt;br&gt;inline comments, objections,&lt;br&gt;optional discussion forums [5–8]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;" parent="1" vertex="1">
+        <mxCell id="review" value="&lt;b&gt;4 · Expert deliberation&lt;/b&gt;&lt;br&gt;Parallel edits and other proposals;&lt;br&gt;inline comments, objections,&lt;br&gt;optional discussion forums&lt;br&gt;[3,5–8,11–14,18,20,22]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;" parent="1" vertex="1">
           <mxGeometry x="50" y="280" width="280" height="130" as="geometry" />
         </mxCell>
         <mxCell id="draft" value="&lt;b&gt;SHARED WORKSPACE&lt;/b&gt;&lt;br&gt;Authoritative artifacts, code, data, decisions&lt;br&gt;Proposals, discussions, evidence&lt;br&gt;Evaluations and decision history&lt;br&gt;Versioned state; document optional [3,18]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#EDE9FE;strokeColor=#8B5CF6;strokeWidth=2;" parent="1" vertex="1">
@@ -34,17 +34,17 @@
         <mxCell id="meta" value="&lt;b&gt;8 · Independent evaluation&lt;/b&gt;&lt;br&gt;Evaluate the overall outcome;&lt;br&gt;meta-evaluation for rubrics [15]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;" parent="1" vertex="1">
           <mxGeometry x="850" y="680" width="280" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="decision" value="&lt;b&gt;Converged&lt;br&gt;&amp;amp; valid?&lt;/b&gt;&lt;br&gt;[16,17]" style="html=1;whiteSpace=wrap;fontSize=14;rhombus;fillColor=#FFF6E0;strokeColor=#E8C36A;" parent="1" vertex="1">
+        <mxCell id="decision" value="&lt;b&gt;9 · Converged&lt;br&gt;&amp;amp; valid?&lt;/b&gt;&lt;br&gt;[16,17]" style="html=1;whiteSpace=wrap;fontSize=14;rhombus;fillColor=#FFF6E0;strokeColor=#E8C36A;" parent="1" vertex="1">
           <mxGeometry x="450" y="665" width="280" height="130" as="geometry" />
         </mxCell>
         <mxCell id="budget" value="&lt;b&gt;Session controls&lt;/b&gt;&lt;br&gt;Inference, iteration, time and cost [17]&lt;br&gt;Configurable methods and strategies [20]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#F2F4F7;strokeColor=#B8C0CC;" parent="1" vertex="1">
           <mxGeometry x="50" y="680" width="280" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="incomplete" value="&lt;b&gt;Stop with unresolved issues&lt;/b&gt;&lt;br&gt;Retain state, outstanding issues,&lt;br&gt;and reason for stopping [16–19]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#FDECEC;strokeColor=#EBA3A3;" parent="1" vertex="1">
-          <mxGeometry x="450" y="865" width="280" height="76" as="geometry" />
+        <mxCell id="incomplete" value="&lt;b&gt;10 · Stop with unresolved issues&lt;/b&gt;&lt;br&gt;Limit reached or impasse; retain state,&lt;br&gt;outstanding issues, and reason [16–19]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;fillColor=#FDECEC;strokeColor=#EBA3A3;" parent="1" vertex="1">
+          <mxGeometry x="450" y="865" width="280" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="publish" value="&lt;b&gt;9 · Freeze &amp;amp; publish&lt;/b&gt;&lt;br&gt;Validated, versioned human- and/or&lt;br&gt;machine-readable outcome [19]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;arcSize=50;fillColor=#E7F6EC;strokeColor=#8BCB9F;" parent="1" vertex="1">
-          <mxGeometry x="850" y="865" width="280" height="76" as="geometry" />
+        <mxCell id="publish" value="&lt;b&gt;10 · Freeze &amp;amp; publish&lt;/b&gt;&lt;br&gt;Validated, versioned human- and/or&lt;br&gt;machine-readable outcome [16,18,19]" style="html=1;whiteSpace=wrap;fontSize=14;rounded=1;arcSize=50;fillColor=#E7F6EC;strokeColor=#8BCB9F;" parent="1" vertex="1">
+          <mxGeometry x="850" y="865" width="280" height="90" as="geometry" />
         </mxCell>
         <mxCell id="footer" value="&lt;b&gt;Principle:&lt;/b&gt; The shared workspace is the primary state of deliberation. Rubric-specific tools and direct discussions are optional. Bracketed numbers reference the requirements Page." style="html=1;whiteSpace=wrap;text;strokeColor=none;fillColor=none;align=left;fontSize=13;" parent="1" vertex="1">
           <mxGeometry x="50" y="985" width="1080" height="36" as="geometry" />
@@ -99,7 +99,7 @@
         <mxCell id="e9" value="validation" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" parent="1" source="meta" target="decision" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e10" value="No · budget remains" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;fontColor=#C9302C;exitX=0;exitY=0.3;entryX=0;entryY=0.5;" parent="1" source="decision" target="review" edge="1">
+        <mxCell id="e10" value="No · not converged, budget remains" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;fontColor=#C9302C;exitX=0;exitY=0.3;entryX=0;entryY=0.5;" parent="1" source="decision" target="review" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="390" y="704" />
@@ -117,7 +117,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e12" value="No · limit reached" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;fontColor=#C9302C;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="1" source="decision" target="incomplete" edge="1">
+        <mxCell id="e12" value="No · limit or impasse" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;fontColor=#C9302C;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="1" source="decision" target="incomplete" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e13" value="findings" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;dashed=1;exitX=0;exitY=0.35;entryX=1;entryY=0.35;" parent="1" source="tools" target="draft" edge="1">
@@ -132,6 +132,25 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="e15" value="limits" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;dashed=1;exitX=1;exitY=0.65;entryX=0.1;entryY=0.65;" parent="1" source="budget" target="decision" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;dashed=1;exitX=0.9;exitY=0;entryX=0.75;entryY=1;" parent="1" source="resolve" target="tools" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="302" y="485" />
+              <mxPoint x="1060" y="485" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;dashed=1;exitX=1;exitY=0.5;entryX=1;entryY=0.7;" parent="1" source="meta" target="tools" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1160" y="730" />
+              <mxPoint x="1160" y="381" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" value="no agreement" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;endArrow=classic;fontSize=12;labelBackgroundColor=default;fontColor=#C9302C;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="1" source="governance" target="decision" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
