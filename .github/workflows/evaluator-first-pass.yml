@@ -52,10 +52,20 @@ jobs:
           echo "Protected documents changed:"; cat .evaluation/protected-changes.txt
           echo "Design documents changed:"; cat .evaluation/design-changes.txt
 
-      - name: Set up Python
+      # Use the Python version the project declares (requires-python in pyproject.toml).
+      # Before the project has a pyproject.toml, fall back to a current version.
+      - name: Set up the project's Python
+        if: hashFiles('pyproject.toml') != ''
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version-file: pyproject.toml
+          allow-prereleases: true
+
+      - name: Set up Python (no project yet)
+        if: hashFiles('pyproject.toml') == ''
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
 
       # Runs Codex's code. No secrets are passed to this step.
       - name: Run Codex's tests
