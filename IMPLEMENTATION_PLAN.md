@@ -27,6 +27,8 @@ M1–M3 form the reusable collaboration MVP. M4–M5 form the scientific MVP. M6
 
 ## Concrete first vertical slice (M1)
 
+See [proposed ADR-0001](docs/adr/0001-incremental-host.md) for contract decisions and the [M1 implementation plan and acceptance checklist](docs/M1.md) for the proposed sequence and observable evidence. Both await M0 review and owner approval.
+
 - Create pyproject.toml, src/foreseen, tests, initial migration, `foreseen` CLI; choose one supported Python version and lock development dependencies. No framework-specific runtime dependency yet.
 - Domain entities: Room, Member, Conversation, Message, Artifact, ArtifactRevision, Event, CommandRecord, Blob. Minimal logical identity (local owner/member). Host services enforce scope and actor. Initial artifact head may be assigned only by authorized initialization. Pending revisions do not update head.
 - Application commands and queries: create room, join member, create conversation, send message, create artifact, propose revision, list/read room and journal, conclude. A pending revision may be recorded without a decision in M1; M2 associates it with formal proposals. Explicitly mark M1 decision/apply unsupported.
@@ -50,7 +52,7 @@ Mapping uses original numbers from FUNCTIONAL_REQUIREMENTS.md and the approved F
 | FR31 | M4 explicit observations, scoring/Pareto, uncertainty diagnostics | calibrated hierarchical models/decision theory M7 |
 | FR32 | M3 bounded deterministic policy | adaptive/learned policies M7 |
 | FR33 | M1 facade and event journal, M3 runtime adapter, M6 transport | GRP/MCP/A2A adapters M7 if justified |
-| OD1–OD7, verifiability | To be mapped to milestones in M0 (ADR-0001) | — |
+| OD1–OD7, verifiability | [ADR-0001 mapping](docs/adr/0001-incremental-host.md) · M1 original objective and public inspection, M2 amendments/checkpoints/resumption/governance failures, M3 run inputs | M4 independent validation and failure labels, M5 sample sourcing, continued verification through M6 |
 
 ## Subagent strategy
 
