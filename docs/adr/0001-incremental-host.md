@@ -1,6 +1,12 @@
 # ADR-0001 — Build the durable room first
 
-**Proposed · M0 · 2026-12-15.** Owner decision pending. No product code authorized.
+**Accepted with conditions by the owner on 2026-12-17. M1 only authorized.**
+
+1. Support Python 3.15, declare the Python floor in package metadata and provide Linux online editable installation with the dev extra followed by pytest. Report incompatible dependencies.
+2. Synchronize DOMAIN_MODEL.md and INTERFACES.md in M1, including the event names, revision examples, closure and blob ownership below.
+3. M1 message.send accepts optional `reply_to` scoped to the same conversation.
+4. The human room owner principal is the user for OD1, OD3 and OD4 until real authentication exists. Check the actor against the room creator and active owner membership.
+5. Propose the failure-label record in the M2 sketch and auditor role in the M3 sketch. Neither design is ratified here.
 
 ## Context and authority
 
@@ -8,9 +14,9 @@ The repository contains a design and workflow diagram with no package, migration
 
 Use [requirements 1–25](../../FUNCTIONAL_REQUIREMENTS.md) and [the specification](../../SPECIFICATIONS.md) as the baseline. The [approved addendum](../../REQUIREMENTS_ADDENDUM.md) and accepted ADRs govern conflicts. FR26–FR33, OD1–OD7 and external verifiability are already approved. The older checkout's singular specification path and review instructions are superseded by the current implementation instructions. The owner forwards the exact diff for independent evaluation.
 
-## Decisions requested for M1
+## M1 decisions
 
-1. **Execution and reuse.** Support CPython 3.15.x initially, the locally available minor within the proposed 3.11+ range. Use a typed synchronous Python host, a public facade and a thin local CLI. Use dataclasses, explicit input checks, argparse, json, sqlite3, hashlib and pathlib. Use setuptools via pyproject and pytest for development. Lock build and test dependencies during M1 after a clean install check. No runtime dependency is needed for this slice. Other Python minors remain untested.
+1. **Execution and reuse.** Target CPython 3.11+ including the local 3.15 interpreter. Use a typed synchronous Python host, a public facade and a thin local CLI. Use dataclasses, explicit input checks, argparse, json, sqlite3, hashlib and pathlib. Use setuptools via pyproject and pytest for development. Lock build and test dependencies during M1 after a clean install check. No runtime dependency is needed for this slice. Other Python minors remain untested.
 2. **Trust and authority.** One trusted local operator selects a logical principal outside the command body. Room creation atomically enrolls its owner. Only that owner can enroll another principal as a member, initialize an artifact or conclude the room. Active members including the owner can read room content and history, create conversations, send messages and propose revisions. No self-enrollment, role elevation, caller-supplied authorship or access by digest. Check membership even on replay. Local users with file access can impersonate principals or change files. Keep this off the network.
 3. **Persistence.** Keep authoritative rows, command results and an ordered audit journal in one SQLite database. Use numbered SQL migrations, foreign keys on each connection, a finite busy timeout, WAL where available and short explicit write transactions. Store immutable payloads in a local SHA-256 tree as proposed in [architecture §5](../../ARCHITECTURE.md). A single database with inline bytes would simplify backup and atomicity. Retain the proposed file layout for potentially large artifacts, accepting orphan files and coordinated backups. Never infer room permission from physical deduplication.
 4. **Scope.** Implement the seven commands and corresponding reads in the [M1 plan](../M1.md). Start with room-visible text and whole UTF-8 revisions. Allow multiple artifacts, conversations and competing pending revisions. Use manual commands until there is work to schedule. M1 demonstrates persistence and authorization. M1–M3 together establish the collaboration MVP, M4–M5 the scientific MVP. No publication or validation claim in M1.
@@ -45,9 +51,9 @@ These are proposed delivery gates for approved behavior. A dependency in an earl
 ## Incremental design and remaining decisions
 
 - **M1** uses a small storage boundary for a transaction and immutable content. Keep SQL in one adapter. A repository per entity, generic plugin registry, event sourcing or service bus would duplicate the transaction boundary without a second consumer. Reconsider SQLAlchemy/Alembic for a second database or substantial migration complexity, and Pydantic if repeated schema validation warrants it.
-- **Before M2**, settle abstentions in quorum, pluralities without a strict majority, chair eligibility, conflict rules, checkpoint defaults and response authority. Start with pure chair and strict-majority functions over frozen inputs. Persist dissent and immutable receipts separately from application. Compare the exact expected head at apply. Stale approval requires another review. Decide what proposal evidence M2 records before M4 adds typed assessment. Keep no-decision history even if a new attempt follows.
+- **Before M2**, settle abstentions in quorum, pluralities without a strict majority, chair eligibility, conflict rules, checkpoint defaults and failure-label storage. Start with pure chair and strict-majority functions over frozen inputs. Persist dissent and immutable receipts separately from application. Compare the exact expected head at apply. Stale approval requires another review. Decide what proposal evidence M2 records before M4 adds typed assessment. Keep no-decision history even if a new attempt follows.
 - **Before M3**, define snapshot visibility, sealed batch timeout, retry limits and budget reservation/recovery. Add asyncio and a deterministic fake at the first concurrent scenario. The proposed Run fields need an explicit immutable input link per attempt. Task input alone cannot prove what a retry received. Model an evaluator outside board membership before reusing a member-bound Session.
 - **Before M4–M5**, choose publication and convergence thresholds, missing-data rules, Pareto selection and holdout access. Default to retaining an incomplete outcome when validation or convergence is missing. Preserve hard gates, raw criterion observations and uncertainty limitations. Introduce analytical libraries against measured dataset needs. Reconcile future automated acquisition with OD7 before enabling it.
 - **At M3/M5 gates**, compare the existing host with GRP and runtime candidates in [related work](../../RELATED_WORK.md). Trial an SDK only if it preserves scoped commands, private projections, usage evidence and resumability while reducing code. Verify versions, licenses and compatibility before adoption. M6 may add one owner-selected adapter and authenticated FastAPI/SSE if a client needs it. Distributed execution, protocol conformance, learned policies and live inference remain outside M1.
 
-**Approval requested** for decisions 1–4, the contract resolutions and delivery mapping. Later policy choices remain open at their stated gates. Record owner disposition and any exceptions in [progress](../../PROGRESS.md) after independent review.
+The conditions above govern the implementation. Later policy choices remain open at their stated gates. Record owner disposition and any exceptions in [progress](../../PROGRESS.md) after independent review.

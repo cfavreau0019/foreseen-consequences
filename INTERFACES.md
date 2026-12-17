@@ -19,7 +19,7 @@ class Host(Protocol):
     def events(self, room_id: str, after: int, actor: ActorContext) -> Iterable[Event]: ...
 ```
 
-Example command (actor is derived from authenticated/local context, not trusted from JSON):
+M1 example command (actor is derived from authenticated/local context, not trusted from JSON):
 
 ```json
 {
@@ -30,16 +30,21 @@ Example command (actor is derived from authenticated/local context, not trusted 
   "correlation_id": "action_2",
   "payload": {
     "artifact_id": "art_1",
-    "decision_id": "dec_1",
     "base_revision_id": "rev_1",
     "content": {"media_type": "text/markdown", "text": "Revised specification"}
   }
 }
 ```
 
+In M1, `artifact.propose_revision` requires an explicit base matching the current head (null only for a headless artifact). The command and event omit `decision_id` and `proposal_id`. Reject both fields on M1 input. In M2, `proposal.submit` binds the immutable revision to a decision. Only the owner may initialize a head during creation.
+
+M1 `message.send` accepts a conversation ID, body and optional `reply_to`. Validate the existing visible parent within that room and conversation before insertion. For missing, hidden or out-of-scope targets return `not_found` without mutation. Return the parent reference in `message.list` and `message.sent` (null for an unthreaded message).
+
 Result includes command ID, entity IDs, new versions, event IDs, status and typed error if applicable. Same key + same canonical request digest returns existing result without new state/events; same key with changed request returns conflict. Successful command state and event append atomic. Validation failure changes no authoritative state. Permission checks also apply to replayed results and event streaming. A mutation may include expected entity version/head. Standard errors: invalid_input, unauthorized, not_found (scope-safe), conflict, invalid_transition, budget_exhausted, unresolved, unavailable. HTTP maps to appropriate 4xx/5xx; domain codes independent of transport.
 
 Core commands by milestone: `room.create`, `room.join`, `room.conclude`, `conversation.create`, `message.send`, `artifact.create`, `artifact.propose_revision`, `review.submit`, `decision.create`, `proposal.submit`, `ballot.submit`, `decision.freeze`, `decision.resolve`, `decision.apply`, then action/task/batch/evaluation/experiment operations. Queries use actor-scoped projections, not raw SQL or runtime histories.
+
+See the [M1 request and result reference](README.md) for public types, errors and bounds. The human owner principal is the user for OD1, OD3 and OD4 until authentication exists.
 
 ## 3. Event journal and scheduler
 
@@ -50,16 +55,16 @@ Core commands by milestone: `room.create`, `room.join`, `room.conclude`, `conver
   "sequence": 42,
   "type": "artifact.revision.proposed",
   "schema_version": 1,
-  "actor_id": "member_3",
+  "actor_id": "principal_3",
   "correlation_id": "action_2",
   "causation_id": "cmd_008",
   "occurred_at": "2026-12-15T16:00:00Z",
   "visibility": "room",
-  "payload": {"artifact_id": "art_1", "revision_id": "rev_2", "base_revision_id": "rev_1", "proposal_id": "prop_1"}
+  "payload": {"artifact_id": "art_1", "revision_id": "rev_2", "base_revision_id": "rev_1"}
 }
 ```
 
-Initial event vocabulary: room.created, member.joined, message.sent, artifact.created, artifact.revision.proposed, review.submitted, decision.created, proposal.submitted, ballot.submitted, decision.frozen, decision.resolved, decision.unresolved, artifact.head.advanced, application.conflicted, action.created, task.queued, run.started, run.completed, run.failed, independent_batch.revealed, assessment.recorded, experiment.completed, budget.exhausted, room.concluded. Add events with versioned schemas as needed. Private events are never included in general SSE. Payloads prefer references over large bodies. No reliance on delivery order across rooms.
+Initial event vocabulary: room.created, member.joined, conversation.created, message.sent, artifact.created, artifact.revision.proposed, review.submitted, decision.created, proposal.submitted, ballot.submitted, decision.frozen, decision.resolved, decision.unresolved, artifact.head.advanced, application.conflicted, action.created, task.queued, run.started, run.completed, run.failed, independent_batch.revealed, assessment.recorded, experiment.completed, budget.exhausted, room.concluded. Add events with versioned schemas as needed. Private events are never included in general SSE. Payloads prefer references over large bodies. No reliance on delivery order across rooms.
 
 In-process event dispatcher reads committed journal; scheduling transaction creates task with unique dedupe key `(policy_version,event_id,activity_key)`. On restart, process from durable cursor; advance cursor only with durable schedule records. Queue claims transactional; stale running tasks recovered to queued or failed by explicit retry policy. Set finite max attempts, cancellation and timeouts. Never launch follow-up solely from agent text. Policy should select eligible activities; initial policy is deterministic and bounded.
 

@@ -27,11 +27,11 @@ M1–M3 form the reusable collaboration MVP. M4–M5 form the scientific MVP. M6
 
 ## Concrete first vertical slice (M1)
 
-See [proposed ADR-0001](docs/adr/0001-incremental-host.md) for contract decisions and the [M1 implementation plan and acceptance checklist](docs/M1.md) for the proposed sequence and observable evidence. Both await M0 review and owner approval.
+See [accepted ADR-0001](docs/adr/0001-incremental-host.md) for contract decisions and the [M1 implementation plan and acceptance checklist](docs/M1.md) for the proposed sequence and observable evidence. The owner accepted M0 with conditions on 2026-12-17.
 
-- Create pyproject.toml, src/foreseen, tests, initial migration, `foreseen` CLI; choose one supported Python version and lock development dependencies. No framework-specific runtime dependency yet.
+- Create pyproject.toml, src/foreseen, tests, initial migration, `foreseen` CLI; declare Python 3.11+ including 3.15 and lock development dependencies. No framework-specific runtime dependency yet.
 - Domain entities: Room, Member, Conversation, Message, Artifact, ArtifactRevision, Event, CommandRecord, Blob. Minimal logical identity (local owner/member). Host services enforce scope and actor. Initial artifact head may be assigned only by authorized initialization. Pending revisions do not update head.
-- Application commands and queries: create room, join member, create conversation, send message, create artifact, propose revision, list/read room and journal, conclude. A pending revision may be recorded without a decision in M1; M2 associates it with formal proposals. Explicitly mark M1 decision/apply unsupported.
+- Application commands and queries: create room, join member, create conversation, send message with optional same-conversation reply, create artifact, propose revision, list/read room and journal, conclude. A pending revision may be recorded without a decision in M1; M2 associates it with formal proposals. Explicitly mark M1 decision/apply unsupported.
 - Tests: fresh DB and migration; close/reopen DB; cross-room denied; duplicate command returns original; duplicate key mismatch fails; two independent artifacts; revision pending vs accepted; invalid base rejected; transaction rollback; blob integrity; conversation-only room with no artifact/decision. Run demo in temp directory and inspect output.
 - Exit artifacts: test log, CLI transcript, sample DB schema/migration, updated README instructions and handoff. No UI, distributed bus, agent SDK, rubric generation, or external side effects yet.
 
