@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=80.9"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "foreseen-consequences"
+version = "0.1.0"
+description = "Local durable rooms and versioned collaboration"
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.4.2"]
+
+[project.scripts]
+foreseen = "foreseen.cli:main"
+
+[tool.setuptools.package-data]
+foreseen = ["migrations/*.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

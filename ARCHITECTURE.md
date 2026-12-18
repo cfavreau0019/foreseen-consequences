@@ -65,6 +65,8 @@ No global phase sequence. A room may contain more than one open decision and act
 
 ### Canonical governed revision scenario
 
+This sequence combines milestones. M1 ends after the host stores a pending revision and emits its event. Formal proposals and decisions begin in M2.
+
 ```mermaid
 sequenceDiagram
   participant A as Agent / client
@@ -105,7 +107,7 @@ Resolution and application are distinct; an outcome authorizes only the specifie
 
 ## 5. Persistence and consistency
 
-SQLite owns authoritative metadata, messages, accepted heads, governance, assessments, command receipts and journal. Enable foreign keys; use WAL where supported, busy timeout, explicit transactions, migrations; enforce write authorization in services. Local content-addressed immutable blobs hold document/code/data payloads, addressed by SHA-256 digest, media type and length. Write a temp blob, verify digest, atomically rename, then reference it in the DB transaction. A crash can leave an orphan blob (safe to garbage collect later); it must not leave a committed reference to absent bytes. Avoid filesystem path traversal. Store larger sample/result data as optional Parquet once analytical needs justify it; DuckDB is an analytical reader, not authoritative state. Exports are derived and can be regenerated. No event sourcing requirement: relational state is authoritative; journal is durable audit + notification source, not the only reconstructive model.
+SQLite owns authoritative metadata, messages, accepted heads, governance, assessments, command receipts and journal. Enable foreign keys; use WAL where supported, busy timeout, explicit transactions, migrations; enforce write authorization in services. Local immutable blobs store bytes by SHA-256 digest with a verified length. Each artifact revision declares its own media type. Write a temp blob, verify digest, atomically rename, then reference it in the DB transaction. A crash can leave an orphan blob (safe to garbage collect later); it must not leave a committed reference to absent bytes. Avoid filesystem path traversal. Store larger sample/result data as optional Parquet once analytical needs justify it; DuckDB is an analytical reader, not authoritative state. Exports are derived and can be regenerated. No event sourcing requirement: relational state is authoritative; journal is durable audit + notification source, not the only reconstructive model.
 
 ## 6. Scientific subsystem
 
