@@ -1,11 +1,15 @@
 # Implementation progress
 
-Status: M0 proposal prepared for independent review and owner decision. No product code, implementation tests or demo exist. M1 is unauthorized.
+Status: M0 accepted with conditions on 2026-12-17. M1 authorized. No later milestone authorized.
+
+The owner accepted ADR-0001 with Python 3.15, declared Python requirements, Linux online dev installation and dependency compatibility reporting. M1 synchronizes the domain and interface documents and provides same-conversation `reply_to`. The owner principal is the user under OD1, OD3 and OD4 until authentication exists. Propose the failure-label record in the M2 sketch and the auditor role in the M3 sketch.
+
+M0-F1 fixed in M1 design documents. M0-F2, F3 and F6 adopted for M1. M0-F5 and F4 deferred with owner approval to the M2 and M3 sketches respectively. The earlier local repair draft is superseded by this disposition.
 
 | Milestone | Status | Commit | Review |
 |---|---|---|---|
-| M0 — ratify contracts | Proposed | milestone/m0-contracts (exact SHA in handoff) | Pending independent evaluation and owner approval |
-| M1 — durable room | Not started | — | — |
+| M0 — ratify contracts | Accepted with conditions | 0abc2d198e1260ef621afea71ab95e11a1788d5f | Owner disposition above |
+| M1 — durable room | Implemented | milestone/m1-durable-room (review SHA in handoff) | Pending independent review and owner disposition |
 | M2 — governed decisions | Not started | — | — |
 | M3 — agent runtime | Not started | — | — |
 | M4 — evaluation and inference | Not started | — | — |
@@ -15,7 +19,30 @@ Status: M0 proposal prepared for independent review and owner decision. No produ
 
 ## Decision log
 
-[ADR-0001](docs/adr/0001-incremental-host.md) proposes the incremental host, local authority, storage and public contracts. The approved addendum remains in force. Owner disposition of this ADR is pending.
+[ADR-0001](docs/adr/0001-incremental-host.md) defines the incremental host, local authority, storage and public contracts. The approved addendum remains in force. Owner disposition is recorded above.
+
+## M1 handoff · 2026-12-17
+
+Base `0c0bc94ab6f086840095f8b29806f81a4ac28388` on master. One implementer, no delegated work. M0 disposition and M1 contracts are in docs/adr/0001-incremental-host.md, ARCHITECTURE.md, DOMAIN_MODEL.md, INTERFACES.md and docs/M1.md. README.md documents both clients and installation. Added .gitignore, pyproject.toml, requirements-dev.txt, src/foreseen (public package, domain, host, CLI, storage, blobs and migration 001), tests/test_restart.py, tests/test_collaboration.py, tests/test_storage.py and examples/m1_demo.py.
+
+| Coverage | Evidence |
+|---|---|
+| 1, 3, 18, OD3 foundation | Durable room with owner and objective v1, membership, scoped journal, version checks, atomic rollback, exclusive cursors, restore and retry after restart |
+| 5, 25 foundation | Only owner initializes heads. Exact-base pending siblings, immutable verified text and provenance. No governance or application yet |
+| 6, FR30 first slice | Separate conversations, same-conversation replies and direct exploratory closure with reason. No validation claim |
+| FR33 first slice | Seven commands, five queries and journal through the public package and installed CLI. Logical principals only. No runtime or evaluator runs |
+
+### Offline evidence
+
+Windows, CPython 3.15.2, SQLite 3.53.4. Commands below exited 0, using the checkout as working directory unless specified. The two virtual environments and .m1-evidence logs are local only. The default sandbox temporary path exceeded the Windows build path limit. Used `$env:TEMP=$env:TMP=(Resolve-Path .venv).Path` for builds and tests.
+
+- `python -m venv .venv`. PyPI DNS failed even with permission (install exit 1). Copied the locally installed pure Python build and test packages and metadata from Anaconda into the isolated environment, including the pytest py.py shim. Versions are pinned in requirements-dev.txt. `.\.venv\Scripts\python -m pip check` found no broken requirements. No dependency failed on Python 3.15 after setup. Pluggy 1.5.0 emitted SyntaxWarning for returns inside finally. This is observed compatibility, not an upstream support certification.
+- `.\.venv\Scripts\python -m pip install --no-index --no-build-isolation -e ".[dev]"`. Initial restart test failed before package creation (exit 2), passed after installation. Initial integration suite failed (exit 1) on Windows launcher and hard-link restrictions. Windows now installs blobs by atomic rename. Tests and demo invoke the same installed CLI via the Python module.
+- `.\.venv\Scripts\python -m pytest -q --tb=short` gave **13 passed** in 32.65 s. Includes two-connection race, failed migration and late command rollback, busy timeout, backup/restore of accepted and pending bytes, missing/corrupt content and scoped replies. Log in `.m1-evidence/tests.txt`.
+- `.\.venv\Scripts\python examples/m1_demo.py` verified two rooms, two unchanged heads, one pending revision, eight first-room events and a closed discussion across fresh processes. Transcript in `.m1-evidence/demo.txt`.
+- `.\.venv\Scripts\python -m pip wheel --no-index --no-build-isolation --no-deps . -w dist`, `python -m venv .venv-wheel`, `.\.venv-wheel\Scripts\python -m pip install --force-reinstall --no-index --find-links dist foreseen-consequences`. The initial metadata probe incorrectly indexed entry points by number (exit 1). Named lookup loaded the console entry point. From outside src, `..\.venv-wheel\Scripts\python -I ..\examples\m1_demo.py` in .venv reproduced the result with the installed migration and no development packages. Transcript in `.m1-evidence/wheel-demo.txt`.
+
+Windows Application Control denied `foreseen.exe --help` (exit 1). Use `python -m foreseen.cli`. No local Linux/WSL or Python 3.11 run, online install or real authentication. The Linux install path is documented for CI. No live inference, agent execution, validation or publication. Next gate is independent review of the exact M1 PR head and owner disposition. M2 is unauthorized.
 
 ## M0 handoff · 2026-12-15
 

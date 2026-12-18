@@ -9,13 +9,13 @@ Proposed implementation contract. See ARCHITECTURE.md for invariants and IMPLEME
 | Principal | display_name, kind | actor on whose behalf work occurs |
 | AgentDefinition | name, instructions, runtime_key, model_config, tool_allowlist, definition_version | immutable version of reusable configuration; secret references only |
 | Agent | definition_id, principal_id, name | identifiable instance; may be a member of many rooms |
-| Room | objective, constraints, policy, status, version, created_by | parent scope; objective revisions tracked as events |
+| Room | objective, constraints, policy, status, version, created_by | Human creator is the owner principal. Preserve objective version 1 separately from the mutable room version |
 | Member | room_id, principal_id or agent_id, roles, status | unique actor membership in room; logical authority |
 | Conversation | room_id, name, visibility, status | many per room; optional |
-| Message | conversation_id, member_id, body, reply_to_id, visibility, created_at | immutable participant communication; thread via reply_to or thread_id later |
+| Message | conversation_id, member_id, body, reply_to_id nullable, visibility, created_at | Immutable. Public `reply_to` references a visible parent in the same conversation and room |
 | Action | room_id, description, assignee_member_id, dependencies, status, expected_outputs, version | collaborative unit of work; may generate multiple tasks |
 | Artifact | room_id, name, kind, accepted_revision_id nullable, version | independent of actions; multiple per room |
-| ArtifactRevision | artifact_id, base_revision_id nullable, blob_digest, media_type, size, author_id, created_at | immutable bytes + provenance; candidate branch, not automatically accepted |
+| ArtifactRevision | artifact_id, base_revision_id nullable, blob_digest, media_type, size, author_id, created_at | immutable bytes + provenance; M1 pending revisions leave the head unchanged. M2 can attach proposals to exact revisions |
 | Review | revision_id, member_id, verdict, body, created_at | applies to exact revision; does not change head |
 | IndependentBatch | room_id, scope_ref, visible_snapshot_id, participants, deadline, reveal_policy, status | isolates submissions; reveal auditable |
 | IndependentSubmission | batch_id, member_id, payload_ref, status | withheld from peers until authorized reveal |
@@ -68,9 +68,9 @@ Use validated discriminated references for target types (artifact_revision, prop
 
 | Entity | Required data |
 |---|---|
-| Event | event_id, room_id, sequence, event_type, schema_version, actor_id, correlation_id, causation_id nullable, timestamp, visibility, payload |
+| Event | event_id, room_id, sequence, type, schema_version, actor_id, correlation_id, causation_id nullable, occurred_at (UTC), visibility, payload |
 | CommandRecord | actor_id, room_scope, idempotency_key, request_digest, response, event_ids, created_at |
-| Blob | digest, size, media_type, storage_ref; content immutable |
+| Blob | digest, size, storage_ref (derived from digest). Media type belongs to ArtifactRevision |
 | Trace / Span | trace_id, span_id, parent_id, run_id, timestamps, status, redacted attributes |
 
 Unique `(room_id, sequence)` allocated transactionally. Journal replay sorted by sequence; cursor is exclusive, filtered by visibility; clients must not assume contiguous visible sequence. Command dedupe scope `(actor_id, room_scope, idempotency_key)`, including special scope for room creation. Durable task dedupe separate from command dedupe.
@@ -112,7 +112,7 @@ ER diagram is a simplified projection; not all cross-reference keys are drawn.
 
 ## State transitions (initial)
 
-- Room: `active ↔ suspended → concluded` (explicit final reason; no writes after conclusion except authorized reopening in later scope). Creation initializes active. Conversation: open/closed. No decision required to conclude exploratory room.
+- Room starts active. M1 allows direct `active → concluded` with an explicit owner reason. History stays readable and fresh writes fail. Reserve `active ↔ suspended → concluded` for later resumable workflows. Conversation: open/closed. No decision required to conclude exploratory room.
 - Action: proposed → assigned → in_progress → under_review → completed; canceled/failed terminal with reason. Review optional by policy. Tasks: queued → running → succeeded/failed/canceled; retry via new run attempt, not rewriting history.
 - Decision: open → frozen → resolved; frozen may return to open only by explicit invalidation/re-freeze with history; canceled terminal; unresolved outcome (tie/no quorum/insufficient evidence) does not authorize application. Keep immutable prior freeze attempts if reopened.
 - Revision: immutable; acceptance is a relationship from artifact head and application record, not mutation of revision content. Old accepted head remains historical. Proposal dispositions: pending/accepted/rejected/deferred/retained; acceptance not application.
