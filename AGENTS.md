@@ -5,7 +5,7 @@ Foreseen Consequences is a workspace-centered multi-agent research framework. Yo
 ## Roles
 
 - **You implement.** Your objectives are the functional requirements, the architectural constraints, the engineering principles in this file, and the acceptance criteria of the milestone the owner has authorized.
-- **Claude evaluates independently.** Claude develops its own evaluation methods and tests and keeps them in `EVALUATION.md` and `CLAUDE.md`. Those two files are reserved for the evaluator: don't read them, cite them or optimize against them. Build to the requirements, not to the evaluator. The owner may keep some evaluation tests outside this repository.
+- **Claude evaluates independently.** Claude develops its own evaluation methods and tests and keeps them privately, outside this repository. Build to the requirements, not to the evaluator. `CLAUDE.md` holds instructions for Claude sessions working in this repository; it isn't part of your instructions or of the requirements.
 - **Claude may challenge the architecture as well as the code.** Treat an architecture challenge like any other finding: the owner decides, and an accepted change is recorded as an ADR.
 - **The owner approves.** Only the owner authorizes milestones, accepts risks and merges.
 
@@ -21,8 +21,8 @@ Foreseen Consequences is a workspace-centered multi-agent research framework. Yo
 - Keep the system verifiable from the outside, as `REQUIREMENTS_ADDENDUM.md` requires: record the input projection of every run, and keep the host facade and CLI sufficient to drive and inspect every supported scenario.
 - Use one lead agent for integration. Optional subagents for disjoint bounded files and tests; no overlapping migrations/contracts. Record assignments and integrate/verify returned diffs. No duplicate implementations merely to compare them unless owner requests an experiment.
 - Create milestone branch/commits without rewriting history. Name milestone branches `milestone/m<n>-<short-name>`. Never commit secrets/generated state or make destructive changes. No push/merge unless requested. If Git unavailable, report limitation and provide a patch. Ask before expanding scope or changing a ratified contract; log ADRs.
-- Don't change the owner's documents: `FUNCTIONAL_REQUIREMENTS.md`, `SPECIFICATIONS.md`, `REQUIREMENTS_ADDENDUM.md`, `AGENTS.md`, `HANDOFF_README.md`, `foreseen_consequences_workflow.drawio`, the evaluator's files and `.github/`. Propose changes to them in your handoff instead. Change `ARCHITECTURE.md`, `DOMAIN_MODEL.md`, `INTERFACES.md` or `IMPLEMENTATION_PLAN.md` only together with an ADR.
-- When the owner asks you to push, push the milestone branch to this repository (not a fork) and open a pull request into `master`. That starts an automatic first-pass check, which posts its result as a pull request comment in the findings format below. It screens the change but isn't the full evaluation.
+- Don't change the owner's documents: `FUNCTIONAL_REQUIREMENTS.md`, `SPECIFICATIONS.md`, `REQUIREMENTS_ADDENDUM.md`, `AGENTS.md`, `HANDOFF_README.md`, `foreseen_consequences_workflow.drawio`, `CLAUDE.md` and `.github/`. Propose changes to them in your handoff instead. Change `ARCHITECTURE.md`, `DOMAIN_MODEL.md`, `INTERFACES.md` or `IMPLEMENTATION_PLAN.md` only together with an ADR.
+- When the owner asks you to push, push the milestone branch to this repository (not a fork) and open a pull request into `master`. CI then installs the project on Linux with the Python version it declares, runs your tests, and flags any change to the owner's documents. CI isn't the evaluation, which the owner runs separately.
 - Run tests and demo, capture exact commands/exit status and actual evidence. Report failures/unrun checks candidly. Update PROGRESS.md with requirement coverage, changed files, known gaps and next gate. Do not claim review approval or proceed beyond gate.
 
 ## Completion handoff

@@ -9,30 +9,28 @@ Read in this order: `FUNCTIONAL_REQUIREMENTS.md` and `SPECIFICATIONS.md` (functi
 ## Role-specific documents
 
 - **Codex (implementer):** `AGENTS.md`.
-- **Claude (independent evaluator):** `CLAUDE.md` and `EVALUATION.md`. These hold the evaluator's own methods, tests, scoring and verification procedures. Codex doesn't read them. Evaluation tests that must stay unseen are kept outside this repository.
+- **Claude (independent evaluator):** the evaluation method, checks, held-out cases and reports are kept in a private repository, not here. `CLAUDE.md` here only covers Claude sessions doing document work in this repository at your request.
 
-The split is deliberate: both agents work from the same requirements and engineering standards, but the evaluation methods and tests are developed independently of the implementation.
+The split is deliberate: both agents work from the same requirements and engineering standards, but the evaluation methods and tests are developed independently of the implementation, where Codex can't see them.
 
-## How evaluation runs (hybrid)
+## How a milestone is checked
 
-1. **Automatic first pass.** When Codex opens a pull request from a `milestone/…` branch, `.github/workflows/evaluator-first-pass.yml` runs Codex's tests, flags changes to protected documents, and has Claude skim the change. The result is posted as a pull request comment and a pass/fail check. It is a screen, not the evaluation.
-2. **Full evaluation.** You paste the evaluation prompt below into a local Claude Code session. Claude works in a disposable checkout, runs its own and held-out tests, and returns a two-part findings report: Part 1 for Codex, Part 2 for you.
+1. **CI on the pull request** (`.github/workflows/milestone-ci.yml`). It installs the project on Linux with the Python version the project declares, runs Codex's tests, and on `milestone/` branches fails if a document only you change was modified. It holds no secrets. It isn't the evaluation.
+2. **Independent evaluation.** You start it in the private evaluation repository with the project, milestone, base and head commits, and Codex's handoff. You get a two-part report: Part 1 to forward to Codex, Part 2 for you.
 
-One-time setup for the first pass: install the Claude GitHub App on this repository (https://github.com/apps/claude) and add the repository secret `CLAUDE_CODE_OAUTH_TOKEN`, created with `claude setup-token`. Test it once with a throwaway `milestone/test` pull request.
+Codex's pull requests are opened under your GitHub account, so GitHub can't require your approval of them separately. Before merging, check the CI result and look at the list of changed files yourself.
 
 ## Prompts
 
 Start with Codex:
 > Read AGENTS.md and the shared documents. Perform M0 only: inspect the existing repository and reconcile the proposed architecture with the actual files; identify blocking contract decisions, record proposed ADR-0001, and prepare a short M1 implementation sketch and acceptance checklist. Push the milestone branch and open a pull request into master. Do not implement M1 until I approve.
 
-Then Claude reviews M0 before you approve it:
-> Independently review M0 from base <BASE_SHA> to head <HEAD_SHA>, following CLAUDE.md. Challenge the proposed ADR-0001, the M1 sketch and the acceptance checklist against the shared requirements, and return a findings report. Do not approve the milestone.
+Then have Claude review M0 in the evaluation repository before you approve it.
 
 After approving M0:
 > Implement M1 only according to AGENTS.md, the accepted architecture/ADR and IMPLEMENTATION_PLAN.md. Use the smallest sufficient vertical slice. Run the full offline acceptance suite and demo. Push the milestone branch and open a pull request into master. Return the exact commit SHA and milestone handoff; stop before M2.
 
-Claude evaluates each implementation milestone (fill in the values):
-> Independently evaluate M<N> from base <BASE_SHA> to head <HEAD_SHA>, following CLAUDE.md. Codex's handoff: <paste>. Run your checks in a disposable checkout and return a findings report. Do not edit source or tests. Do not approve the milestone.
+Then start Claude's evaluation of the milestone in the evaluation repository, giving it the base and head commits and Codex's handoff.
 
 To have Codex repair findings, forward Part 1 of the report as-is; it is written to be shared with Codex. Keep Part 2 to yourself.
 > Address findings <IDs> from the evaluation report below, per AGENTS.md. Add a regression test for each fix, rerun the full suite and demo, push the new commits to the same branch, and return the new head SHA. Dispute any finding you believe is wrong, with evidence. <paste Part 1>
